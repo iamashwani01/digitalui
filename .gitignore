@@ -1,0 +1,32 @@
+# Node.js
+node_modules/
+dist/
+build/
+.cache/
+.temp/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*.local
+
+# Vite/React
+.vite/
+coverage/
+*.tsbuildinfo
+*.tgz
+
+# Git
+*.orig
+*.swp
+*.swo
