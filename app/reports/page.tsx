@@ -6,9 +6,24 @@ import Header from '../analyze/Header';
 import ReportCard from './ReportCard';
 import ReportFilters from './ReportFilters';
 
+interface Report {
+  id: number;
+  url: string;
+  type: string;
+  date: string;
+  status: string;
+  scores: {
+    performance: number | null;
+    seo: number | null;
+    accessibility: number | null;
+    ux: number | null;
+  };
+  format: string;
+}
+
 export default function ReportsPage() {
-  const [reports, setReports] = useState([]);
-  const [filteredReports, setFilteredReports] = useState([]);
+  const [reports, setReports] = useState<Report[]>([]);
+  const [filteredReports, setFilteredReports] = useState<Report[]>([]);
   const [filters, setFilters] = useState({
     dateRange: 'all',
     type: 'all',

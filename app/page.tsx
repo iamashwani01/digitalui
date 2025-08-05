@@ -20,6 +20,7 @@ export default function Home() {
               <Link href="/analyze" className="text-gray-700 hover:text-indigo-600 font-medium">Analyze</Link>
               <Link href="/compare" className="text-gray-700 hover:text-indigo-600 font-medium">Compare</Link>
               <Link href="/reports" className="text-gray-700 hover:text-indigo-600 font-medium">Reports</Link>
+              <Link href="/portfolio" className="text-gray-700 hover:text-indigo-600 font-medium">Portfolio</Link>
             </nav>
           </div>
         </div>

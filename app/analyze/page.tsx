@@ -6,8 +6,38 @@ import Header from './Header';
 import AnalysisForm from './AnalysisForm';
 import ResultsDisplay from './ResultsDisplay';
 
+interface AnalysisData {
+  url: string;
+  timestamp: string;
+  performance: {
+    score: number;
+    metrics: {
+      fcp: number;
+      lcp: number;
+      cls: number;
+      fid: number;
+    };
+    suggestions: string[];
+  };
+  seo: {
+    score: number;
+    issues: string[];
+    suggestions: string[];
+  };
+  accessibility: {
+    score: number;
+    issues: string[];
+    suggestions: string[];
+  };
+  ux: {
+    score: number;
+    issues: string[];
+    suggestions: string[];
+  };
+}
+
 export default function AnalyzePage() {
-  const [analysisData, setAnalysisData] = useState(null);
+  const [analysisData, setAnalysisData] = useState<AnalysisData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleAnalysis = async (url: string) => {
