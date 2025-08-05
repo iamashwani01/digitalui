@@ -6,8 +6,50 @@ import Header from '../analyze/Header';
 import ComparisonForm from './ComparisonForm';
 import ComparisonResults from './ComparisonResults';
 
+interface ComparisonData {
+  urls: string[];
+  timestamp: string;
+  comparison: {
+    performance: Array<{
+      url: string;
+      score: number;
+      fcp: number;
+      lcp: number;
+      cls: number;
+    }>;
+    seo: Array<{
+      url: string;
+      score: number;
+      title: string;
+      meta: string;
+      h1: string;
+    }>;
+    accessibility: Array<{
+      url: string;
+      score: number;
+      contrast: string;
+      aria: string;
+      keyboard: string;
+    }>;
+    ux: Array<{
+      url: string;
+      score: number;
+      mobile: boolean;
+      responsive: boolean;
+      navigation: string;
+    }>;
+  };
+  winner: {
+    overall: string;
+    performance: string;
+    seo: string;
+    accessibility: string;
+    ux: string;
+  };
+}
+
 export default function ComparePage() {
-  const [comparisonData, setComparisonData] = useState(null);
+  const [comparisonData, setComparisonData] = useState<ComparisonData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleComparison = async (urls: string[]) => {
