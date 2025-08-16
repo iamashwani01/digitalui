@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String           @id @default(cuid())
+  email         String           @unique
+  passwordHash  String
+  username      String           @unique
+  role          Role             @default(USER)
+  country       String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  wallet        Wallet?
+  transactions  Transaction[]
+  bets          Bet[]
+  selfExclusions SelfExclusion[]
+  sessions      Session[]
+}
+
+model Wallet {
+  userId  String @id
+  balance Int    @default(0)
+  user    User   @relation(fields: [userId], references: [id])
+}
+
+model Transaction {
+  id            String        @id @default(cuid())
+  userId        String
+  type          TransactionType
+  amount        Int
+  balanceAfter  Int
+  meta          Json?
+  createdAt     DateTime      @default(now())
+  user          User          @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model Round {
+  id                  String   @id @default(cuid())
+  opensAt             DateTime
+  closesAt            DateTime
+  status              RoundStatus @default(OPEN)
+  serverSeedHash      String
+  serverSeedRevealed  Boolean  @default(false)
+  revealedServerSeed  String?
+  resultColor         String?
+  bets                Bet[]
+
+  @@index([status])
+}
+
+model Bet {
+  id         String   @id @default(cuid())
+  userId     String
+  roundId    String
+  color      String
+  amount     Int
+  payout     Int
+  clientSeed String
+  nonce      Int
+  createdAt  DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id])
+  round Round @relation(fields: [roundId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([roundId])
+}
+
+model Setting {
+  key       String @id
+  valueJSON Json
+}
+
+model SelfExclusion {
+  id        String   @id @default(cuid())
+  userId    String
+  until     DateTime
+  reason    String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model Session {
+  id          String   @id @default(cuid())
+  userId      String
+  userAgent   String?
+  ip          String?
+  createdAt   DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TransactionType {
+  CREDIT_GRANT
+  BET
+  WIN
+  LOSS
+  BONUS
+}
+
+enum RoundStatus {
+  OPEN
+  CLOSED
+  SETTLED
+}

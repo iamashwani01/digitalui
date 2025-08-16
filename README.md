@@ -1,30 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Color Game (Demo — no real money)
 
-## Getting Started
+Full-stack provably-fair color betting game. Demo only — no real money.
 
-First, run the development server:
+## Stack
+- Frontend: React + TypeScript (Vite), Tailwind, React Router, Zustand, React Query
+- Backend: Node.js + TypeScript (Express), Zod, Prisma ORM, JWT auth
+- DB: PostgreSQL
+- DevOps: Docker Compose, GitHub Actions CI
 
-```bash
+## Quick start (Docker)
+1. Copy envs:
+```
+cp api/.env.example api/.env
+cp web/.env.example web/.env
+```
+2. Build and run:
+```
+docker compose up --build
+```
+3. Open web: http://localhost:5173
+4. API: http://localhost:4000/health
+
+## Development (local)
+- API
+```
+cd api
+npm i
+npm run prisma:generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+- Web
+```
+cd web
+npm i
+npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
+- Provably fair: HMAC-SHA256(serverSeed, `${clientSeed}:${nonce}:${roundId}`)
+- Batches of rounds commit a server seed hash and reveal after batch.
+- This is a prototype. Add your region’s compliance, KYC/AML, payments, and legal review before any real-money use.
